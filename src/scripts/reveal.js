@@ -27,12 +27,12 @@ sr.reveal(".pizza", {
   duration: 2000,
   distance: "20%",
 });
-sr.reveal("#testimonials_deliver", {
+sr.reveal("#advantages_deliver", {
   origin: "left",
   duration: 1000,
   distance: "20%",
 });
-sr.reveal(".feedback", {
+sr.reveal(".diferential-cards", {
   origin: "right",
   duration: 2000,
   distance: "20%",

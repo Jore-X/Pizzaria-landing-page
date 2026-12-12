@@ -3,7 +3,7 @@ header {
   padding: 28px 8%;
   position: sticky;
   top: 0;
-  background-color: var(--color-1);
+  background-color: var(--floral-white);
   z-index: 3;
 }
 
@@ -18,7 +18,7 @@ header {
   display: flex;
   gap: 5px;
   font-size: 24px;
-  color: var(--color-2);
+  color: var(--orange-default);
 }
 
 #nav_list {

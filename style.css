@@ -1,14 +1,15 @@
 @import url(./src/styles/header.css);
 @import url(./src/styles/home.css);
 @import url(./src/styles/menu.css);
-@import url(./src/styles/testimonials.css);
+@import url(./src/styles/advantages.css);
 @import url(./src/styles/footer.css);
 
 :root {
   --color-0: #1d1d1d;
   --color-0_5: #1d1d1dad;
-  --color-1: #fff9ea;
-  --color-2: #e9a209;
+  --floral-white: #fff9ea;
+  --orange-default: #e9a209;
+  --orange-light: rgba(233, 162, 9, 0.1);
 }
 
 * {
@@ -22,7 +23,7 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  background: var(--color-1);
+  background: var(--floral-white);
 }
 
 section {
@@ -72,7 +73,7 @@ section {
 }
 
 .section-title {
-  color: var(--color-2);
+  color: var(--orange-default);
   font-size: 1.563rem;
 }
 .section-subtitle {
@@ -84,7 +85,7 @@ section {
 #cta_buttons,
 #cta .social-media-buttons,
 .pizza,
-#testimonials_deliver,
-.feedback {
+#advantages_deliver,
+.diferential-cards {
   visibility: hidden;
 }

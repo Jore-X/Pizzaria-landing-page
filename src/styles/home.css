@@ -16,7 +16,7 @@
   color: var(--color-0);
 }
 #cta .title span {
-  color: var(--color-2);
+  color: var(--orange-default);
 }
 
 #cta .description {
