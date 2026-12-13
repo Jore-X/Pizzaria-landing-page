@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "Calabresa da Casa",
+    "description": "Calabresa fatiada muçarela e ervas frescas sobre molho de tomate.",
+    "tag": "Classica da Casa",
+    "price": 54.9,
+    "priceFormatted": "R$54,90",
+    "image": "./src/images/pizzas/pizza1.webp"
+  },
+  {
+    "id": 2,
+    "title": "Pepperoni com Azeitonas",
+    "description": "Pepperoni, azeitonas pretas, muçarela e um toque de ervas.",
+    "tag": "Sabor marcante",
+    "price": 62.9,
+    "priceFormatted": "R$62,90",
+    "image": "./src/images/pizzas/pizza2.webp"
+  },
+  {
+    "id": 3,
+    "title": "Muçarela Cremosa",
+    "description": "Muçarela derretida sobre molho de tomate, simples e bem cremosa.",
+    "tag": "Opção vegetariana",
+    "price": 49.9,
+    "priceFormatted": "R$49,90",
+    "image": "./src/images/pizzas/pizza3.webp"
+  },
+  {
+    "id": 4,
+    "title": "Moda da Casa",
+    "description": "Presunto, muçarela e molho especial na receita da casa.",
+    "tag": "Receita da casa",
+    "price": 58.9,
+    "priceFormatted": "R$58,90",
+    "image": "./src/images/pizzas/pizza4.webp"
+  }
+]

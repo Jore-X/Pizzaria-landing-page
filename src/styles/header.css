@@ -1,6 +1,10 @@
 header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
   width: 100%;
-  padding: 28px 8%;
+  padding: 28px 4%;
   position: sticky;
   top: 0;
   background-color: var(--floral-white);
@@ -8,13 +12,13 @@ header {
 }
 
 #navbar {
-  width: 100%;
+  width: 60%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
 }
 
 #nav_logo {
+  width: auto;
   display: flex;
   gap: 5px;
   font-size: 24px;
@@ -22,7 +26,10 @@ header {
 }
 
 #nav_list {
+  width: 100%;
   display: flex;
+  justify-content: center;
+
   list-style: none;
   gap: 48px;
 }
@@ -43,9 +50,14 @@ header {
   display: none;
 }
 
+.header-btns {
+  display: flex;
+  gap: 8px;
+}
+
 @media screen and (max-width: 1170px) {
   #nav_list,
-  #navbar .btn-default{
+  #navbar .btn-default {
     display: none;
   }
   #mobile_btn {
@@ -66,8 +78,8 @@ header {
     gap: 12px;
     margin: 12px 0px;
   }
-   #mobile_nav_list .nav-item {
+  #mobile_nav_list .nav-item {
     list-style: none;
     text-align: center;
-   }
+  }
 }

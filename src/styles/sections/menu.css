@@ -45,6 +45,9 @@
     cursor: pointer;
 }
 
+.pizza-title{
+    text-align: center;
+}
 .pizza-description {
     color: #434343;
     text-align: center;

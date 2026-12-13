@@ -29,8 +29,8 @@
   </head>
   <body>
     <header>
+      <i class="fa-solid fa-pizza-slice" id="nav_logo">food</i>
       <nav id="navbar">
-        <i class="fa-solid fa-pizza-slice" id="nav_logo">food</i>
         <ul id="nav_list">
           <li class="nav-item active">
             <a href="#home"><i class="fa-solid fa-house"></i>Inicio</a>
@@ -44,11 +44,17 @@
             >
           </li>
         </ul>
-        <button class="btn-default">Peça Aqui</button>
+
         <button id="mobile_btn">
           <i class="fa-solid fa-bars"></i>
         </button>
       </nav>
+      <div class="header-btns">
+        <button id="cart-btn" class="btn-default">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </button>
+        <button class="btn-default">Peça Aqui</button>
+      </div>
       <div id="mobile_menu">
         <ul id="mobile_nav_list">
           <li class="nav-item active">
@@ -66,6 +72,34 @@
         <button class="btn-default">Peça Aqui</button>
       </div>
     </header>
+    <div class="overlay-blur"></div>
+    <aside class="cart-aside">
+      <div class="cart-header">
+        <h2>Meu Carrinho</h2>
+        <button id="close_aside_btn" class="btn-default">Fechar</button>
+      </div>
+      <div class="cart-cards-box">
+        <div class="cart-card">
+          <div class="card-img">
+            <img src="./src/images/pizzas/pizza1.webp" alt="" />
+          </div>
+          <div class="card-info">
+            <div class="card-title">Calabresa da Casa</div>
+            <div class="quantity-box">
+              <div class="price">R$<span>60,00</span></div>
+              <button class="one-less">-</button>
+              <span>1</span>
+              <button class="one-more">+</button>
+            </div>
+            <button class="trash-card-btn btn-default">Remover</button>
+          </div>
+        </div>
+      </div>
+      <div class="cart-aside-btns">
+        <button class="btn-default clear-cart">Limpar carrinho</button>
+        <button class="btn-default finish-cart">Finalizar pedido</button>
+      </div>
+    </aside>
     <main id="content">
       <section id="home">
         <div class="shape"></div>
@@ -75,7 +109,7 @@
             Massa leve, recheio generoso e pedido fácil pelo WhatsApp.
           </p>
           <div id="cta_buttons">
-            <a href="#" class="btn-default"> Ver cardápio </a>
+            <a href="#menu" class="btn-default"> Ver cardápio </a>
             <a href="tel:+55555555555" id="phone_button">
               <button class="btn-default">
                 <i class="fa-solid fa-phone"></i>
@@ -126,7 +160,7 @@
             <div class="pizza-price">
               <h4>R$54,90</h4>
               <button class="btn-default">
-                <i class="fa-solid fa-basket-shopping"></i>
+                <i class="fa-solid fa-cart-plus"></i>
               </button>
             </div>
           </div>
@@ -152,7 +186,7 @@
             <div class="pizza-price">
               <h4>R$62,90</h4>
               <button class="btn-default">
-                <i class="fa-solid fa-basket-shopping"></i>
+                <i class="fa-solid fa-cart-plus"></i>
               </button>
             </div>
           </div>
@@ -178,7 +212,7 @@
             <div class="pizza-price">
               <h4>R$49,90</h4>
               <button class="btn-default">
-                <i class="fa-solid fa-basket-shopping"></i>
+                <i class="fa-solid fa-cart-plus"></i>
               </button>
             </div>
           </div>
@@ -204,7 +238,7 @@
             <div class="pizza-price">
               <h4>R$58,90</h4>
               <button class="btn-default">
-                <i class="fa-solid fa-basket-shopping"></i>
+                <i class="fa-solid fa-cart-plus"></i>
               </button>
             </div>
           </div>
@@ -285,6 +319,6 @@
         </div>
       </div>
     </footer>
-    <script src="src/scripts/script.js"></script>
+    <script src="src/scripts/jquerry.js"></script>
   </body>
 </html>

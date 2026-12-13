@@ -1,7 +1,8 @@
 @import url(./src/styles/header.css);
-@import url(./src/styles/home.css);
-@import url(./src/styles/menu.css);
-@import url(./src/styles/advantages.css);
+@import url(./src/styles/sections/home.css);
+@import url(./src/styles/sections/menu.css);
+@import url(./src/styles/sections/advantages.css);
+@import url(./src/styles/cart.css);
 @import url(./src/styles/footer.css);
 
 :root {
@@ -13,13 +14,13 @@
 }
 
 * {
-  font-family: "Poppins", sans-serif;
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 html {
+  font-family: "Poppins", sans-serif;
   scroll-behavior: smooth;
 }
 body {
@@ -31,16 +32,41 @@ section {
   padding: 28px 8%;
 }
 
+.overlay-blur {
+  z-index: 49;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.7);
+
+  pointer-events: none;
+  opacity: 0;
+}
+
+.overlay-blur.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .btn-default {
-  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
+
   background: #ffcb45;
+  border: none;
   border-radius: 12px;
+
   padding: 10px 14px;
-  font-weight: 600;
   box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.1);
+
+  font-weight: 600;
+  text-wrap: nowrap;
+  
   cursor: pointer;
   transition: background 0.3s ease;
 }
