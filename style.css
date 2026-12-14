@@ -11,6 +11,9 @@
   --floral-white: #fff9ea;
   --orange-default: #e9a209;
   --orange-light: rgba(233, 162, 9, 0.1);
+
+  --red-trash: #ef4444;
+  --red-trash-light: #e57373;
 }
 
 * {
@@ -32,7 +35,7 @@ section {
   padding: 28px 8%;
 }
 
-.overlay-blur {
+#overlay_blur {
   z-index: 49;
   position: fixed;
   top: 0;
@@ -45,9 +48,11 @@ section {
 
   pointer-events: none;
   opacity: 0;
+
+  transition: opacity 0.4s ease;
 }
 
-.overlay-blur.active {
+#overlay_blur.active {
   opacity: 1;
   pointer-events: auto;
 }
@@ -66,7 +71,7 @@ section {
 
   font-weight: 600;
   text-wrap: nowrap;
-  
+
   cursor: pointer;
   transition: background 0.3s ease;
 }
