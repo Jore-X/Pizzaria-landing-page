@@ -24,7 +24,6 @@
       referrerpolicy="no-referrer"
     ></script>
     <script src="https://unpkg.com/scrollreveal"></script>
-    <script defer src="./src/scripts/reveal.js"></script>
     <title>Sabor Mineiro</title>
   </head>
   <body>
@@ -137,113 +136,37 @@
       <section id="menu">
         <h2 class="section-title">Cardápio</h2>
         <h3 class="section-subtitle">Pizzas mais bem avaliadas</h3>
-        <div id="pizzas">
-          <div class="pizza">
-            <div class="pizza-heart">
-              <i class="fa solid fa-heart"></i>
-            </div>
-            <img
-              src="./src/images/pizzas/pizza1.webp"
-              class="pizza-img"
-              alt=""
-            />
-
-            <h3 class="pizza-title">Calabresa da Casa</h3>
-
-            <span class="pizza-description">
-              Calabresa fatiada muçarela e ervas frescas sobre molho de tomate.
-            </span>
-            <div class="pizza-tag">
-              <span>Classica da Casa</span>
-            </div>
-
-            <div class="pizza-price">
-              <h4>R$54,90</h4>
-              <button class="btn-default">
-                <i class="fa-solid fa-cart-plus"></i>
-              </button>
-            </div>
+        <div id="pizzas"></div>
+      </section>
+      <!-- TEMPLATE -->
+      <template id="pizza_card_main">
+        <div class="pizza">
+          <!--  -->
+          <div class="pizza-heart">
+            <i class="fa solid fa-heart"></i>
           </div>
-          <div class="pizza">
-            <div class="pizza-heart">
-              <i class="fa solid fa-heart"></i>
-            </div>
-            <img
-              src="./src/images/pizzas/pizza2.webp"
-              class="pizza-img"
-              alt=""
-            />
-
-            <h3 class="pizza-title">Pepperoni com Azeitonas</h3>
-
-            <span class="pizza-description">
-              Pepperoni, azeitonas pretas, muçarela e um toque de ervas.
-            </span>
-            <div class="pizza-tag">
-              <span>Sabor marcante</span>
-            </div>
-
-            <div class="pizza-price">
-              <h4>R$62,90</h4>
-              <button class="btn-default">
-                <i class="fa-solid fa-cart-plus"></i>
-              </button>
-            </div>
+          <!--  -->
+          <img src="" class="pizza-img" alt="" />
+          <!--  -->
+          <h3 class="pizza-title"></h3>
+          <!--  -->
+          <span class="pizza-description"> </span>
+          <!--  -->
+          <div class="pizza-tag">
+            <span></span>
           </div>
-          <div class="pizza">
-            <div class="pizza-heart">
-              <i class="fa solid fa-heart"></i>
-            </div>
-            <img
-              src="./src/images/pizzas/pizza3.webp"
-              class="pizza-img"
-              alt=""
-            />
-
-            <h3 class="pizza-title">Muçarela Cremosa</h3>
-
-            <span class="pizza-description">
-              Muçarela derretida sobre molho de tomate, simples e bem cremosa.
-            </span>
-            <div class="pizza-tag">
-              <span>Opção vegetariana</span>
-            </div>
-
-            <div class="pizza-price">
-              <h4>R$49,90</h4>
-              <button class="btn-default">
-                <i class="fa-solid fa-cart-plus"></i>
-              </button>
-            </div>
-          </div>
-          <div class="pizza">
-            <div class="pizza-heart">
-              <i class="fa solid fa-heart"></i>
-            </div>
-            <img
-              src="./src/images/pizzas/pizza4.webp"
-              class="pizza-img"
-              alt=""
-            />
-
-            <h3 class="pizza-title">Moda da Casa</h3>
-
-            <span class="pizza-description">
-              Presunto, muçarela e molho especial na receita da casa.
-            </span>
-            <div class="pizza-tag">
-              <span>Receita da casa</span>
-            </div>
-
-            <div class="pizza-price">
-              <h4>R$58,90</h4>
-              <button class="btn-default">
-                <i class="fa-solid fa-cart-plus"></i>
-              </button>
-            </div>
+          <!--  -->
+          <div class="pizza-price">
+            <h4></h4>
+            <!--  -->
+            <button class="btn-default add-cart-btn">
+              <i class="fa-solid fa-cart-plus"></i>
+            </button>
+            <!--  -->
           </div>
         </div>
-      </section>
+      </template>
+      <!--  -->
 
       <section id="advantages">
         <img
@@ -319,7 +242,7 @@
         </div>
       </div>
     </footer>
-    <script src="src/scripts/jquerry.js"></script>
+    <script type="module" src="./script.js"></script>
     <script src="src/scripts/cart/cart.js"></script>
   </body>
 </html>
