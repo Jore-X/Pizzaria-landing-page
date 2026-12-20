@@ -36,13 +36,27 @@
 }
 
 .cart-cards-box {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+  flex-direction: column;
   height: 100%;
+  overflow-y: scroll;
+
+  scrollbar-width: none; /* Firefox e navegadores modernos */
+  -ms-overflow-style: none; /* Edge antigo / IE */
+}
+
+.cart-cards-box::-webkit-scrollbar {
+  display: none; /* Chrome, Safari e Opera */
 }
 
 .cart-card {
   display: flex;
   align-items: center;
   justify-content: space-around;
+  width: 95%;
   height: 20%;
   max-height: 285px;
 
@@ -58,7 +72,7 @@
   height: 100%;
 }
 .cart-card > .card-img > img {
-  height: 75%;
+  width: 90%;
 }
 
 .card-info {
@@ -97,6 +111,8 @@
 
 .one-less,
 .one-more {
+  cursor: pointer;
+
   border: 2px solid var(--orange-default);
   background: var(--floral-white);
 }

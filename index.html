@@ -77,28 +77,31 @@
         <h2>Meu Carrinho</h2>
         <button id="close_aside_btn" class="btn-default">Fechar</button>
       </div>
-      <div class="cart-cards-box">
-        <div class="cart-card">
-          <div class="card-img">
-            <img src="./src/images/pizzas/pizza1.webp" alt="" />
-          </div>
-          <div class="card-info">
-            <div class="card-title">Calabresa da Casa</div>
-            <div class="quantity-box">
-              <div class="price">R$<span>60,00</span></div>
-              <button class="one-less">-</button>
-              <span>1</span>
-              <button class="one-more">+</button>
-            </div>
-            <button class="trash-card-btn btn-default">Remover</button>
-          </div>
-        </div>
-      </div>
+      <div class="cart-cards-box"></div>
       <div class="cart-aside-btns">
         <button class="btn-default clear-cart">Limpar carrinho</button>
         <button class="btn-default finish-cart">Finalizar pedido</button>
       </div>
     </aside>
+    <!-- TEMPLATE -->
+    <template id="template-card-cart">
+      <div class="cart-card">
+        <div class="card-img">
+          <img src="" alt="" />
+        </div>
+        <div class="card-info">
+          <div class="card-title"></div>
+          <div class="quantity-box">
+            <div class="price"></div>
+            <button class="one-less">-</button>
+            <span class="num-quantity">1</span>
+            <button class="one-more">+</button>
+          </div>
+          <button class="trash-card-btn btn-default">Remover</button>
+        </div>
+      </div>
+    </template>
+    <!--  -->
     <main id="content">
       <section id="home">
         <div class="shape"></div>
@@ -243,6 +246,6 @@
       </div>
     </footer>
     <script type="module" src="./script.js"></script>
-    <script src="src/scripts/cart/cart.js"></script>
+
   </body>
 </html>

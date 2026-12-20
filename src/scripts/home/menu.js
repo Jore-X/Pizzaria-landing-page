@@ -1,26 +1,18 @@
-// FUNÇÃO QUE CARREGA 0 JSON
-async function load_data() {
-  try {
-    const response = await fetch("../../../data.json");
-    const data = await response.json();
-    return data;
-  } catch (error) {
-    console.log("Erro ao carregar json: ", error);
-    return;
-  }
-}
+// IMPORTA O JSON
+import { data } from "../../../script.js";
+// _______________
+import { add_to_cart } from "../cart/cart.js";
 // _______________
 
-export async function load_cards() {
-  const data = await load_data();
-
-  const container = document.getElementById("pizzas");
+// RENDERIZA OS CARDS
+export function load_cards() {
+  //
+  const container_menu = document.getElementById("pizzas");
 
   const template_card_menu = document.getElementById("pizza_card_main");
 
   const fragment_card = document.createDocumentFragment();
-
-  console.log(data);
+  //
 
   data.forEach((pizza) => {
     const clone = template_card_menu.content.cloneNode(true);
@@ -36,10 +28,18 @@ export async function load_cards() {
     clone.querySelector(".pizza").dataset.price = pizza.price;
     clone.querySelector(".pizza-price > h4").textContent = pizza.priceFormatted;
     //
-    clone.querySelector(".add-cart-btn").dataset.pizzaId = pizza.id;
+
+    const btn_cart = clone.querySelector(".add-cart-btn");
+    btn_cart.dataset.pizzaId = pizza.id;
+
+    btn_cart.addEventListener("click", function (event) {
+      const id = event.currentTarget.dataset.pizzaId;
+      add_to_cart(id);
+    });
+    //
 
     fragment_card.appendChild(clone);
   });
 
-  container.appendChild(fragment_card);
+  container_menu.appendChild(fragment_card);
 }

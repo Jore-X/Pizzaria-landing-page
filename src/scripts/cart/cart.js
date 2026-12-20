@@ -1,20 +1,114 @@
-const overlay = document.getElementById("overlay_blur");
+// IMPORTA O JSON
+import { data } from "../../../script.js";
+//
+let cart_items = [];
+//
 
-const close_cart_btn = document.getElementById("close_aside_btn");
-const open_cart_btn = document.getElementById("cart_btn");
-
+// FUNÇÕES DE ABRIR E FECHAR O CARRINHO
 const cart_aside = document.querySelector(".cart-aside");
-
+//
+const open_cart_btn = document.getElementById("cart_btn");
+const close_cart_btn = document.getElementById("close_aside_btn");
+//
+const overlay = document.getElementById("overlay_blur");
+//
 open_cart_btn.addEventListener("click", () => {
   cart_aside.classList.add("active");
   overlay.classList.add("active");
 });
-
+//
 close_cart_btn.addEventListener("click", () => {
   cart_aside.classList.remove("active");
   overlay.classList.remove("active");
 });
+//
 overlay.addEventListener("click", () => {
   cart_aside.classList.remove("active");
   overlay.classList.remove("active");
 });
+// _________________________
+
+export function add_to_cart(id) {
+  id = Number(id);
+
+  const already_exists = cart_items.some((item) => item.pizza.id === id);
+  console.log(already_exists);
+
+  if (already_exists) {
+    //
+    const item = cart_items.find((item) => item.pizza.id);
+    item.quantity++;
+    //
+  } else if (!already_exists) {
+    //
+    const item = data.find((pizza) => pizza.id === id);
+    cart_items.push({ pizza: item, quantity: 1 });
+    //
+  } else {
+    //
+    console.log("Erro ao adicionar ao carrinho");
+  }
+  //
+  cart_cards_render();
+}
+
+// ___________________________________
+// RENDERIZA OS CARDS DO CARRTINHO
+export function cart_cards_render() {
+  const container_cart = document.querySelector(".cart-cards-box");
+  //
+  const template_card_cart = document.getElementById("template-card-cart");
+  //
+  const fragment_cart = document.createDocumentFragment();
+  //
+
+  cart_items.forEach((item) => {
+    const clone = template_card_cart.content.cloneNode(true);
+
+    //
+    clone.querySelector(".card-img > img").src = item.pizza.image;
+    //
+    clone.querySelector(".card-title").textContent = item.pizza.title;
+
+    //________
+    const num_quantity = clone.querySelector(".num-quantity");
+    const btn_less = clone.querySelector(".one-less");
+    const btn_more = clone.querySelector(".one-more");
+    //
+    btn_less.addEventListener("click", () => {
+      if (item.quantity > 1) {
+        item.quantity--;
+        num_quantity.textContent = item.quantity;
+      }
+    });
+    btn_more.addEventListener("click", () => {
+      item.quantity++;
+      num_quantity.textContent = item.quantity;
+    });
+    //
+    num_quantity.textContent = item.quantity;
+    //________
+
+    //
+    clone.querySelector(".price").textContent = item.pizza.priceFormatted;
+    //
+    const btn_remove_item = clone.querySelector(".trash-card-btn");
+    btn_remove_item.dataset.pizzaId = item.pizza.id;
+    btn_remove_item.addEventListener("click", function (event) {
+      //
+      const id = Number(event.currentTarget.dataset.pizzaId);
+      //
+      cart_items = cart_items.filter((item) => item.pizza.id !== id);
+      //
+      cart_cards_render();
+    });
+
+    //
+    fragment_cart.appendChild(clone);
+  });
+
+  //
+  container_cart.replaceChildren(fragment_cart);
+  //
+}
+// ___________________________________
