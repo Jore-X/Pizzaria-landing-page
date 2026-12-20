@@ -1,7 +1,12 @@
 // IMPORTA O JSON
 import { data } from "../../../script.js";
 //
-let cart_items = [];
+//
+let cart_items = JSON.parse(localStorage.getItem("cart_items")) || [];
+
+function save_cart() {
+  localStorage.setItem("cart_items", JSON.stringify(cart_items));
+}
 //
 
 // FUNÇÕES DE ABRIR E FECHAR O CARRINHO
@@ -30,19 +35,21 @@ overlay.addEventListener("click", () => {
 
 export function add_to_cart(id) {
   id = Number(id);
-
+  //
   const already_exists = cart_items.some((item) => item.pizza.id === id);
-  console.log(already_exists);
+  //
 
   if (already_exists) {
     //
     const item = cart_items.find((item) => item.pizza.id);
     item.quantity++;
+    save_cart();
     //
   } else if (!already_exists) {
     //
     const item = data.find((pizza) => pizza.id === id);
     cart_items.push({ pizza: item, quantity: 1 });
+    save_cart();
     //
   } else {
     //
@@ -52,7 +59,7 @@ export function add_to_cart(id) {
   cart_cards_render();
 }
 
-// ___________________________________
+// _______________________________________________
 // RENDERIZA OS CARDS DO CARRTINHO
 export function cart_cards_render() {
   const container_cart = document.querySelector(".cart-cards-box");
@@ -101,6 +108,7 @@ export function cart_cards_render() {
       cart_items = cart_items.filter((item) => item.pizza.id !== id);
       //
       cart_cards_render();
+      save_cart();
     });
 
     //
@@ -111,4 +119,6 @@ export function cart_cards_render() {
   container_cart.replaceChildren(fragment_cart);
   //
 }
-// ___________________________________
+// Chama para uma primeira renderização
+cart_cards_render();
+// _______________________________________________
