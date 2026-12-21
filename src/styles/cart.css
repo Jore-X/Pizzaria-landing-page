@@ -1,10 +1,10 @@
 .cart-aside {
   position: fixed;
   z-index: 50;
-  width: 300px;
+  width: 350px;
   height: 100dvh;
   top: 0;
-  right: -310px;
+  right: -360px;
 
   padding: 8px;
 
@@ -61,6 +61,7 @@
   max-height: 285px;
 
   padding: 8px;
+  gap: 12px;
 
   border-radius: 15px;
   background: #fafafa;
@@ -69,16 +70,18 @@
 .cart-card > .card-img {
   display: flex;
   align-items: center;
+  width: 50%;
   height: 100%;
 }
 .cart-card > .card-img > img {
-  width: 90%;
+  width: 100%;
 }
 
 .card-info {
   display: flex;
   flex-direction: column;
   justify-content: space-around;
+  width: 100%;
   height: 100%;
 }
 
@@ -89,13 +92,14 @@
 .quantity-box {
   display: flex;
   align-items: center;
+  justify-content: center;
 
   width: 100%;
   gap: 4px;
 }
 
 .quantity-box > .price {
-  margin-right: auto;
+  margin: auto;
 }
 
 .quantity-box > span,

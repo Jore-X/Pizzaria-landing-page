@@ -60,6 +60,18 @@ export function add_to_cart(id) {
 }
 
 // _______________________________________________
+// PARA SOMAR E FORMATAR O PREÇO DE ACORDO COM A MODIFICAÇÃO DA QUANTIDADE
+function sum_price_format(price, quantity, container) {
+  const total_price = price * quantity;
+  //
+  const priceFormatted = total_price.toLocaleString("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  //
+  container.textContent = priceFormatted;
+}
+// _______________________________________________
 // RENDERIZA OS CARDS DO CARRTINHO
 export function cart_cards_render() {
   const container_cart = document.querySelector(".cart-cards-box");
@@ -78,6 +90,7 @@ export function cart_cards_render() {
     clone.querySelector(".card-title").textContent = item.pizza.title;
 
     //________
+    const price_box = clone.querySelector(".price > span");
     const num_quantity = clone.querySelector(".num-quantity");
     const btn_less = clone.querySelector(".one-less");
     const btn_more = clone.querySelector(".one-more");
@@ -85,19 +98,24 @@ export function cart_cards_render() {
     btn_less.addEventListener("click", () => {
       if (item.quantity > 1) {
         item.quantity--;
+        //
         num_quantity.textContent = item.quantity;
+        sum_price_format(item.pizza.price, item.quantity, price_box);
       }
     });
+    //
     btn_more.addEventListener("click", () => {
       item.quantity++;
+      //
       num_quantity.textContent = item.quantity;
+      sum_price_format(item.pizza.price, item.quantity, price_box);
     });
     //
     num_quantity.textContent = item.quantity;
     //________
+    sum_price_format(item.pizza.price, item.quantity, price_box);
 
     //
-    clone.querySelector(".price").textContent = item.pizza.priceFormatted;
     //
     const btn_remove_item = clone.querySelector(".trash-card-btn");
     btn_remove_item.dataset.pizzaId = item.pizza.id;
