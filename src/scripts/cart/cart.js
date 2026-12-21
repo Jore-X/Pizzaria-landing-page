@@ -162,3 +162,36 @@ export function cart_cards_render() {
 cart_cards_render();
 total_sum(cart_items);
 // _______________________________________________
+// _______________________________________________
+const modal_clear_cart = document.getElementById("modal_clear_cart");
+// const modal_box = document.querySelector("#modal_clear_cart > .modal-box");
+
+document.querySelector(".clear-cart").addEventListener("click", () => {
+  modal_clear_cart.showModal();
+  modal_clear_cart.classList.add("active");
+  //
+  document.querySelector(".cancel-modal").addEventListener("click", () => {
+    modal_clear_cart.classList.remove("active");
+
+    setTimeout(() => {
+      modal_clear_cart.close();
+    }, 300);
+  });
+  //
+  document.querySelector(".confirm-modal").addEventListener("click", () => {
+    //
+    cart_items = [];
+    save_cart();
+    //
+    cart_cards_render();
+    total_sum(cart_items);
+    //
+    modal_clear_cart.classList.remove("active");
+
+    setTimeout(() => {
+      modal_clear_cart.close();
+    }, 300);
+    //
+  });
+  //
+});

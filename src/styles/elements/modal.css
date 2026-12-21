@@ -1,0 +1,57 @@
+#modal_clear_cart::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#modal_clear_cart.active::backdrop {
+  opacity: 1;
+}
+.modal-box {
+  opacity: 0;
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 320px;
+
+  gap: 16px;
+  padding: 24px;
+  border-radius: 15px;
+
+  border: 2px solid var(--floral-white);
+  background: #fafafa;
+
+  transition: opacity 0.3s ease;
+}
+#modal_clear_cart.active > .modal-box {
+  opacity: 1;
+}
+/*  */
+.modal-btns {
+  display: flex;
+  justify-content: space-around;
+}
+.modal-btns > button {
+  width: 40%;
+}
+
+.modal-btns > .cancel-modal {
+  border: 2px solid var(--orange-default);
+  background: var(--floral-white);
+}
+.modal-btns > .confirm-modal {
+  color: var(--floral-white);
+
+  border: 2px solid var(--red-trash-light);
+  background: var(--red-trash);
+}
+.modal-btns > .confirm-modal:hover {
+  border-color: var(--red-trash);
+  background: var(--red-trash-light);
+}
