@@ -71,6 +71,23 @@ function sum_price_format(price, quantity, container) {
   //
   container.textContent = priceFormatted;
 }
+//
+function total_sum(array) {
+  let total_temp = 0;
+  //
+  for (let i = 0; i < array.length; i++) {
+    total_temp = total_temp + array[i].pizza.price * array[i].quantity;
+  }
+  //
+  const priceFormatted = total_temp.toLocaleString("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  //
+  document.querySelector(".total-cart-box > div > span").textContent =
+    priceFormatted;
+  //
+}
 // _______________________________________________
 // RENDERIZA OS CARDS DO CARRTINHO
 export function cart_cards_render() {
@@ -101,6 +118,7 @@ export function cart_cards_render() {
         //
         num_quantity.textContent = item.quantity;
         sum_price_format(item.pizza.price, item.quantity, price_box);
+        total_sum(cart_items);
       }
     });
     //
@@ -109,11 +127,13 @@ export function cart_cards_render() {
       //
       num_quantity.textContent = item.quantity;
       sum_price_format(item.pizza.price, item.quantity, price_box);
+      total_sum(cart_items);
     });
     //
     num_quantity.textContent = item.quantity;
     //________
     sum_price_format(item.pizza.price, item.quantity, price_box);
+    total_sum(cart_items);
 
     //
     //
@@ -126,6 +146,7 @@ export function cart_cards_render() {
       cart_items = cart_items.filter((item) => item.pizza.id !== id);
       //
       cart_cards_render();
+      total_sum(cart_items);
       save_cart();
     });
 
@@ -139,4 +160,5 @@ export function cart_cards_render() {
 }
 // Chama para uma primeira renderização
 cart_cards_render();
+total_sum(cart_items);
 // _______________________________________________
