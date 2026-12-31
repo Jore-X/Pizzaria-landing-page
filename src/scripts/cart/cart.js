@@ -98,6 +98,7 @@ export function cart_cards_render() {
   const fragment_cart = document.createDocumentFragment();
   //
 
+  // ______________________________________________________________________
   cart_items.forEach((item) => {
     const clone = template_card_cart.content.cloneNode(true);
 
@@ -112,16 +113,20 @@ export function cart_cards_render() {
     const btn_less = clone.querySelector(".one-less");
     const btn_more = clone.querySelector(".one-more");
     //
+    // função do botão de menos(-) dos cards do carrinho
     btn_less.addEventListener("click", () => {
       if (item.quantity > 1) {
         item.quantity--;
         //
         num_quantity.textContent = item.quantity;
+        //
         sum_price_format(item.pizza.price, item.quantity, price_box);
+        save_cart();
         total_sum(cart_items);
       }
     });
     //
+    // função do botão de mais(+) dos cards do carrinho
     btn_more.addEventListener("click", () => {
       item.quantity++;
       //
@@ -133,6 +138,7 @@ export function cart_cards_render() {
     num_quantity.textContent = item.quantity;
     //________
     sum_price_format(item.pizza.price, item.quantity, price_box);
+    save_cart();
     total_sum(cart_items);
 
     //
@@ -153,6 +159,7 @@ export function cart_cards_render() {
     //
     fragment_cart.appendChild(clone);
   });
+  // ______________________________________________________________________
 
   //
   container_cart.replaceChildren(fragment_cart);
@@ -166,6 +173,7 @@ total_sum(cart_items);
 const modal_clear_cart = document.getElementById("modal_clear_cart");
 // const modal_box = document.querySelector("#modal_clear_cart > .modal-box");
 
+// ____________________
 document.querySelector(".clear-cart").addEventListener("click", () => {
   modal_clear_cart.showModal();
   modal_clear_cart.classList.add("active");
@@ -194,4 +202,14 @@ document.querySelector(".clear-cart").addEventListener("click", () => {
     //
   });
   //
+});
+// ____________________
+document.querySelector(".finish-cart").addEventListener("click", () => {
+  // pegar os itens e quantidade
+  cart_items.forEach((produto), () => {
+     
+  })
+  // listar os dados
+  // montar a mensagem
+  // enviar a mensagem
 });
